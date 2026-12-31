@@ -1,0 +1,90 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
+  "schema": 1,
+  "name": "tube-holder",
+  "title": "Tube holder",
+  "description": "An adjustable plastic socket for the end of a fluorescent tube, for Blender.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/tube-holder",
+  "tags": ["fitting", "fluorescent", "lamp", "light", "lighting", "modern", "plastic", "socket"],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "tube-holder-t8", "name": "Tube holder T8", "offer": {"kind": "node_group", "name": "Tube holder"}, "settings": {}},
+    {
+      "id": "tube-holder-t12",
+      "name": "Tube holder T12",
+      "offer": {"kind": "node_group", "name": "Tube holder"},
+      "settings": {"Height": 0.02705, "Seed": 2}
+    },
+    {
+      "id": "tube-holder-t5",
+      "name": "Tube holder T5",
+      "offer": {"kind": "node_group", "name": "Tube holder"},
+      "settings": {"Height": 0.016, "Width": 0.016, "Pin spacing": 0.00475, "Seed": 3}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Tube holder",
+        "kind": "node_group",
+        "file": "Tube holder.blend",
+        "settings": [
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0207,
+            "min": 0.012,
+            "max": 0.08,
+            "description": "From the surface it stands on to the middle of the tube"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.022, "min": 0.01, "max": 0.05},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.011, "min": 0.008, "max": 0.03},
+          {
+            "name": "Pin spacing",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0127,
+            "min": 0.003,
+            "max": 0.03,
+            "description": "The same as on the tube"
+          },
+          {
+            "name": "Pin width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0024,
+            "min": 0.001,
+            "max": 0.005,
+            "description": "The same as on the tube"
+          },
+          {
+            "name": "Turned",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": -1.5708,
+            "max": 1.5708,
+            "description": "0 holds the tube. 90 degrees lines the slot up, so that the tube can come out"
+          },
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000},
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.3, "min": 0.0, "max": 1.0},
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          }
+        ],
+        "slots": ["Body", "Turning part", "Contacts"],
+        "attributes": ["UVMap", "wear"]
+      },
+      {"name": "Tube holder", "kind": "object", "file": "Tube holder.blend"}
+    ]
+  }
+}
