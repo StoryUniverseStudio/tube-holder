@@ -75,4 +75,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.0.1:** at Background, flat faces now look flat, instead of catching the light as if they were curved. Hero and Standard are the same as before
 - **1.0.0:** first version
